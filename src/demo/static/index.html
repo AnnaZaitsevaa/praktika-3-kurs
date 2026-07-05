@@ -1,0 +1,59 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo Classic</title>
+  <style>
+    * { box-sizing: border-box; min-width: 0; }
+    body { margin: 0; font-family: Georgia, "Times New Roman", serif; color: #1f2933; background: #f4f1ea; }
+    main { width: min(1180px, calc(100% - 32px)); margin: 28px auto; border: 1px solid #c9c0b2; background: #fffdf7; }
+    header { padding: 22px 28px 16px; border-bottom: 1px solid #c9c0b2; display: flex; justify-content: space-between; gap: 16px; align-items: end; }
+    h1 { margin: 0; font-size: 30px; font-weight: 700; }
+    .status { padding: 6px 12px; border: 1px solid #8b7d68; background: #f7ead4; min-width: 88px; text-align: center; }
+    .grid { display: grid; grid-template-columns: 340px 1fr; min-height: 680px; }
+    aside { padding: 24px; border-right: 1px solid #c9c0b2; background: #faf7ef; }
+    section { padding: 24px; }
+    label { display: block; margin: 0 0 16px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+    select, input { width: 100%; max-width: 100%; margin-top: 6px; padding: 10px; border: 1px solid #9f927e; background: white; font: inherit; }
+    button { width: 100%; padding: 12px 14px; border: 1px solid #333; background: #263238; color: white; font: inherit; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: wait; }
+    .paper { display: grid; grid-template-columns: minmax(280px, 54%) 1fr; gap: 22px; align-items: start; }
+    img { width: 100%; max-height: 650px; object-fit: contain; border: 1px solid #d7cdbc; background: white; }
+    .empty { min-height: 420px; display: grid; place-items: center; border: 1px dashed #b9ad9a; color: #796c5c; }
+    .field-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 9px 0; border-bottom: 1px solid #e7dfd2; overflow-wrap: anywhere; }
+    .field-row span { color: #6a5f51; }
+    pre { max-height: 260px; overflow: auto; padding: 14px; background: #282923; color: #f7f7ef; font-size: 12px; }
+    @media (max-width: 860px) { .grid, .paper { grid-template-columns: 1fr; } aside { border-right: 0; border-bottom: 1px solid #c9c0b2; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Document Demo</h1>
+      <div class="status js-status">Loading</div>
+    </header>
+    <div class="grid">
+      <aside>
+        <label>Model<select class="js-model"></select></label>
+        <label>Sample<select class="js-sample"></select></label>
+        <label>Upload<input class="js-file" type="file" accept="image/*"></label>
+        <button class="js-run">Run</button>
+      </aside>
+      <section class="paper">
+        <div>
+          <img class="js-image" alt="" hidden>
+          <div class="empty">Result image</div>
+        </div>
+        <div>
+          <h2>Fields</h2>
+          <div class="js-fields">No run yet</div>
+          <h2>JSON</h2>
+          <pre class="js-json">{}</pre>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="/static/demo_shared.js"></script>
+</body>
+</html>
